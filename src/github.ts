@@ -372,6 +372,9 @@ export async function publishAssets(
       if (!snapshot) {
         continue
       }
+      if (!counterConfig) {
+        throw new Error(`Missing configuration for counter "${counter.id}"`)
+      }
       treeEntries.push({
         path: path.posix.join(
           config.publish.directory,
@@ -520,6 +523,9 @@ export async function writeOutputFiles(
         'utf8'
       )
       if (publishedHistory && config) {
+        if (!counterConfig) {
+          throw new Error(`Missing configuration for counter "${counter.id}"`)
+        }
         await fs.writeFile(
           path.join(tmpDir, 'graphs', `${counter.id}.svg`),
           renderCounterGraphSvg(
