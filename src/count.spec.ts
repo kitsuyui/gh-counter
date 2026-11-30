@@ -97,7 +97,7 @@ describe('countCounter', () => {
           if (String(filePath).endsWith(path.join('src', 'index.ts'))) {
             throw missingFileError
           }
-          return originalReadFile(filePath, options)
+          return originalReadFile(filePath, options as any) as any
         }
       )
 

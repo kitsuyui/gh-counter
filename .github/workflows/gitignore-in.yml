@@ -2,7 +2,7 @@ name: Update gitignore file
 
 on:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: "0 0 * * *"
 
 permissions:
   contents: write
@@ -11,4 +11,4 @@ permissions:
 jobs:
   update-gitignore:
     continue-on-error: true
-    uses: kitsuyui/gh-actions-workflows/.github/workflows/gitignore-in.yml@3717c78af3a5e594b7a81b063276e15fac7e08fc
+    uses: kitsuyui/gh-actions-workflows/.github/workflows/gitignore-in.yml@3a3ec24ddcb7c3db65245357b7585392be01f65c
