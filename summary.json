@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T12:27:33.641Z",
+  "generated_at": "2026-12-18T12:39:10.240Z",
   "repository": "kitsuyui/gh-counter",
   "default_branch": "main",
   "publish_branch": "gh-counter-assets",
   "event_name": "push",
   "base_label": "main",
-  "base_reference": "611ed1458b45bd8c29d486dbb9c41e140d3df661",
+  "base_reference": "89095ae1e333ae7a265d914520630493e2c460e6",
   "head_label": "main",
-  "head_reference": "89095ae1e333ae7a265d914520630493e2c460e6",
+  "head_reference": "92401dc2726454f0b233494efd12070080842105",
   "bootstrap_message": null,
   "base_only_paths": [],
   "counters": [
