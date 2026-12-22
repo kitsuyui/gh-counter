@@ -3,6 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 
+import { normalizeConfig } from './config'
 import {
   parsePublishedHistory,
   parseSummaryStatus,
@@ -267,13 +268,13 @@ describe('writeOutputFiles', () => {
       id: 'todo',
       label: 'TODO',
       count: 5,
-      history: [],
+      matches: [],
     }
     await writeOutputFiles(
       outputDir,
       minimalSummary,
       [minimalCounter],
-      [snapshot as never],
+      [snapshot],
       []
     )
     await expect(
@@ -282,6 +283,33 @@ describe('writeOutputFiles', () => {
     await expect(
       fs.access(path.join(outputDir, 'counters', 'todo.json'))
     ).resolves.toBeUndefined()
+  })
+
+  test('preserves prior output when a report has no matching counter config', async () => {
+    await fs.mkdir(outputDir)
+    const previous = path.join(outputDir, 'summary.json')
+    await fs.writeFile(previous, 'previous')
+    const config = normalizeConfig(
+      { counters: [] },
+      { githubToken: '', configPath: '', outputDir }
+    )
+    await expect(
+      writeOutputFiles(
+        outputDir,
+        minimalSummary,
+        [minimalCounter],
+        [{ id: 'todo', label: 'TODO', count: 5, matches: [] }],
+        [],
+        {
+          repository: 'kitsuyui/gh-counter',
+          default_branch: 'main',
+          entries: [],
+        },
+        config
+      )
+    ).rejects.toThrow('Missing counter configuration for todo')
+    expect(await fs.readFile(previous, 'utf8')).toBe('previous')
+    await expect(fs.access(`${outputDir}.tmp`)).rejects.toThrow()
   })
 
   test('replaces an existing non-empty outputDir atomically', async () => {
