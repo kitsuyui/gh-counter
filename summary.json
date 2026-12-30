@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-29T13:00:05.489Z",
+  "generated_at": "2026-12-30T04:53:51.895Z",
   "repository": "kitsuyui/gh-counter",
   "default_branch": "main",
   "publish_branch": "gh-counter-assets",
   "event_name": "push",
   "base_label": "main",
-  "base_reference": "3015f30346f245c04088e0b7048f1b57ef0e4b97",
+  "base_reference": "66a66eb7471581ada4348abda6e015265584480c",
   "head_label": "main",
-  "head_reference": "66a66eb7471581ada4348abda6e015265584480c",
+  "head_reference": "6d3234e0e4ed39a315a9632cf34a0de66736a047",
   "bootstrap_message": null,
   "base_only_paths": [],
   "counters": [
     {
       "id": "todo",
       "label": "TODOs",
-      "current": 121,
+      "current": 122,
       "base": 121,
-      "delta": 0,
-      "dashboard_current": 121,
+      "delta": 1,
+      "dashboard_current": 122,
       "dashboard_base": 121,
-      "dashboard_delta": 0,
+      "dashboard_delta": 1,
       "commentable": true,
       "touched_files": [],
       "file_deltas": [
@@ -54,6 +54,12 @@
           "delta": 9
         },
         {
+          "path": "src/github.spec.ts",
+          "current": 7,
+          "base": 0,
+          "delta": 7
+        },
+        {
           "path": "src/history.spec.ts",
           "current": 7,
           "base": 0,
@@ -66,12 +72,6 @@
           "delta": 6
         },
         {
-          "path": "src/github.spec.ts",
-          "current": 6,
-          "base": 0,
-          "delta": 6
-        },
-        {
           "path": "src/config.spec.ts",
           "current": 3,
           "base": 0,
@@ -79,7 +79,13 @@
         }
       ],
       "patch_file_deltas": [],
-      "violations": [],
+      "violations": [
+        {
+          "kind": "no_increase",
+          "message": "121 → 122 (+1)",
+          "fail": false
+        }
+      ],
       "badge_path": "badges/todo.svg",
       "counter_path": "counters/todo.json"
     },

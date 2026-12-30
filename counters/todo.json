@@ -1,7 +1,7 @@
 {
   "id": "todo",
   "label": "TODOs",
-  "count": 121,
+  "count": 122,
   "matches": [
     {
       "path": "README.md",
@@ -430,33 +430,38 @@
     },
     {
       "path": "src/github.spec.ts",
-      "line": 28,
+      "line": 29,
       "text": "label: 'TODO',"
     },
     {
       "path": "src/github.spec.ts",
-      "line": 53,
+      "line": 54,
       "text": "counters: [{ id: 'todo', label: 'TODO', count: 5 }],"
     },
     {
       "path": "src/github.spec.ts",
-      "line": 101,
+      "line": 102,
       "text": "label: 'TODO',"
     },
     {
       "path": "src/github.spec.ts",
-      "line": 178,
+      "line": 179,
       "text": "counters: [{ id: 'todo', label: 'TODO' }],"
     },
     {
       "path": "src/github.spec.ts",
-      "line": 223,
+      "line": 224,
       "text": "label: 'TODO',"
     },
     {
       "path": "src/github.spec.ts",
-      "line": 268,
+      "line": 269,
       "text": "label: 'TODO',"
+    },
+    {
+      "path": "src/github.spec.ts",
+      "line": 301,
+      "text": "[{ id: 'todo', label: 'TODO', count: 5, matches: [] }],"
     },
     {
       "path": "src/history.spec.ts",
