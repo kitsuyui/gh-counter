@@ -92,7 +92,7 @@ describe('countCounter', () => {
       .mockImplementation(
         async (
           filePath: Parameters<typeof fs.readFile>[0],
-          options?: Parameters<typeof fs.readFile>[1]
+          options: Parameters<typeof fs.readFile>[1] = null
         ) => {
           if (String(filePath).endsWith(path.join('src', 'index.ts'))) {
             throw missingFileError

@@ -372,6 +372,9 @@ export async function publishAssets(
       if (!snapshot) {
         continue
       }
+      if (!counterConfig) {
+        throw new Error(`Missing counter configuration for ${counter.id}`)
+      }
       treeEntries.push({
         path: path.posix.join(
           config.publish.directory,
@@ -380,7 +383,7 @@ export async function publishAssets(
         ),
         mode: '100644' as const,
         type: 'blob' as const,
-        content: renderBadge(counter, counterConfig?.badge),
+        content: renderBadge(counter, counterConfig.badge),
       })
       treeEntries.push({
         path: path.posix.join(
@@ -394,7 +397,7 @@ export async function publishAssets(
           publishedHistory,
           counter,
           config.publish.graph_days,
-          counterConfig?.badge
+          counterConfig.badge
         ),
       })
       treeEntries.push({
@@ -520,13 +523,16 @@ export async function writeOutputFiles(
         'utf8'
       )
       if (publishedHistory && config) {
+        if (!counterConfig) {
+          throw new Error(`Missing counter configuration for ${counter.id}`)
+        }
         await fs.writeFile(
           path.join(tmpDir, 'graphs', `${counter.id}.svg`),
           renderCounterGraphSvg(
             publishedHistory,
             counter,
             config.publish.graph_days,
-            counterConfig?.badge
+            counterConfig.badge
           ),
           'utf8'
         )

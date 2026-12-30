@@ -44,7 +44,6 @@ export async function listFiles(source: ContentSource): Promise<string[]> {
       onlyFiles: true,
       dot: true,
       ignore: DEFAULT_EXCLUDES,
-      posix: true,
     })
   }
 
